@@ -1,0 +1,10 @@
+{
+  "name": "Expanded_Postgame",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/antipopulist/ExpandedPostgame",
+  "description": "Build a lasting city after victory with the Citadel Outpost, forest-calming rites, expeditions, renewable buildings, new orders, and additional rewards.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305",
+    "ATS_API_Devs-API-3.7.0"
+  ]
+}
