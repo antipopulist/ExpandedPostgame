@@ -96,10 +96,11 @@ namespace Reman.ExpandedPostgame
                 var stage=stages[i];
                 var button=Square(strip,i,4,()=>StageIcon(stage),()=>
                     State.Stages.Contains(stage)?"":stage==ShieldStage.ForbiddenGlades?$"{OutpostActions.CompletedForbidden}/{OutpostActions.RequiredForbidden}":stage==ShieldStage.Hearths?$"{OutpostActions.MaxHearths}/3":"",()=>{if(State.Stages.Contains(stage))return;selectedStage=stage;hasSelectedStage=true;OpenPage(0);});
+                AddSelectionMarker(button,()=>hasSelectedStage&&stage==selectedStage&&!State.Stages.Contains(stage));
                 AddCompletedMarker(button,()=>State.Stages.Contains(stage));
                 refresh.Add(()=>button.interactable=!State.Stages.Contains(stage));
                 var tooltip=button.gameObject.AddComponent<SimpleTooltipRemoteTrigger>();tooltip.SetUp(()=>StageName(stage),()=>StageDetail(stage));
-                refresh.Add(()=>button.GetComponent<Image>().color=State.Stages.Contains(stage)?new Color(.4f,1,.4f):hasSelectedStage&&stage==selectedStage?Gold:Color.white);
+                // Selection uses the native orange frame; completion keeps the blue check mark.
             }
             if(!hasSelectedStage || State.Stages.Contains(selectedStage))
             {

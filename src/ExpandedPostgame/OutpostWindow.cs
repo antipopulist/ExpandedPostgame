@@ -25,6 +25,8 @@ namespace Reman.ExpandedPostgame
         private Institution building;
         private Image buttonStyle, backgroundStyle, squareStyle, choiceStyle;
 
+        private InstitutionPanel styledPanel;
+        private Image tabStyle;
         private bool expeditionUnlocked;
         private TMP_Text fontStyle;
         private readonly List<KeyValuePair<GameObject,bool>> hidden = new List<KeyValuePair<GameObject,bool>>();
@@ -65,6 +67,8 @@ namespace Reman.ExpandedPostgame
                 return;
             }
             var host=(GameObject)AccessTools.Field(typeof(PreviewPanel),"content").GetValue(native);
+            if(styledPanel!=native || fontStyle==null || buttonStyle==null || tabStyle==null)
+            {
             fontStyle=native.GetComponentsInChildren<TMP_Text>(true).FirstOrDefault(t=>t.font!=null);
             buttonStyle=native.GetComponentsInChildren<Button>(true).Select(b=>b.targetGraphic as Image).FirstOrDefault(i=>i!=null && i.sprite!=null && (i.type==Image.Type.Sliced || i.sprite.border.sqrMagnitude>0));
             var upgrades=Resources.FindObjectsOfTypeAll<BuildingUpgradesPanel>().FirstOrDefault();
@@ -76,7 +80,10 @@ namespace Reman.ExpandedPostgame
             squareStyle=slot==null ? null : (Image)AccessTools.Field(typeof(Eremite.View.HUD.GoodsSetSlot),"lockedFrame").GetValue(slot);
             choiceStyle=slot==null ? null : (Image)AccessTools.Field(typeof(Eremite.View.HUD.GoodsSetSlot),"activeFrame").GetValue(slot);
             var nativeTabs=(Component)AccessTools.Field(typeof(InstitutionPanel),"tabsPanel").GetValue(native);
-            var tabImage=nativeTabs.GetComponentsInChildren<Image>(true).FirstOrDefault(i=>i.sprite!=null && (i.type==Image.Type.Sliced || i.sprite.border.sqrMagnitude>0));
+            tabStyle=nativeTabs.GetComponentsInChildren<Image>(true).FirstOrDefault(i=>i.sprite!=null && (i.type==Image.Type.Sliced || i.sprite.border.sqrMagnitude>0));
+                styledPanel=native;
+            }
+            var tabImage=tabStyle;
             hostRect=(RectTransform)host.transform; oldHostSize=hostRect.sizeDelta;
             oldAnchorMin=hostRect.anchorMin;oldAnchorMax=hostRect.anchorMax;oldPivot=hostRect.pivot;oldPosition=hostRect.anchoredPosition;
             var main=host.transform.Find("MainPanel") as RectTransform;
@@ -119,7 +126,7 @@ namespace Reman.ExpandedPostgame
                 var tip=button.gameObject.AddComponent<Eremite.View.HUD.SimpleTooltipRemoteTrigger>();string title=names[i];tip.SetUp(()=>title);
             }
 
-            OpenPage(0);
+            OpenPage(page);
         }
 
         private void Hide(Component component)
@@ -157,6 +164,7 @@ namespace Reman.ExpandedPostgame
         }
         private void OpenPage(int index)
         {
+            optionsRevision=Plugin.OptionsRevision;
             page=index; rowY=0; refresh.Clear(); GameIntegration.Message="";
             foreach(Transform child in body) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
             for(int i=0;i<tabs.Count;i++) tabs[i].GetComponent<Image>().color=i==page?Color.white:new Color(.7f,.7f,.7f);

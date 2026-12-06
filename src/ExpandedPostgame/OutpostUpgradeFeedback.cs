@@ -20,6 +20,35 @@ namespace Reman.ExpandedPostgame
             }
             if(upgradeSound!=null)AccessTools.Method(upgradeSound.GetType(),"PlayClickSound").Invoke(upgradeSound,null);
         }
+        private UpgradePerkSlot selectionTemplate;
+        private Image selectionStyle;
+        // Shared selected-square treatment, using the same artwork as house upgrades.
+        private void AddSelectionMarker(Button button,Func<bool> selected)
+        {
+            if(selectionTemplate==null || selectionStyle==null)
+            {
+                selectionTemplate=Resources.FindObjectsOfTypeAll<UpgradePerkSlot>().FirstOrDefault();
+                var highlight=selectionTemplate==null?null:AccessTools.Field(typeof(UpgradePerkSlot),"pickHighlight").GetValue(selectionTemplate) as Eremite.View.HUD.UIHighlight;
+                selectionStyle=highlight==null?null:AccessTools.Field(typeof(Eremite.View.HUD.UIHighlight),"image").GetValue(highlight) as Image;
+            }
+            var template=selectionTemplate;
+            var source=selectionStyle;
+            if(source==null)return;
+            var marker=PostgameHud.NewRect("Selected upgrade frame",button.transform);
+            marker.anchorMin=Vector2.zero;marker.anchorMax=Vector2.one;
+            // Preserve the native glow's overhang relative to the upgrade slot.
+            var nativeRect=(RectTransform)template.transform;
+            float scale=nativeRect.rect.width>0?60f/nativeRect.rect.width:1f;
+            float extraX=Mathf.Max(0,(source.rectTransform.rect.width-nativeRect.rect.width)*.5f*scale);
+            float extraY=Mathf.Max(0,(source.rectTransform.rect.height-nativeRect.rect.height)*.5f*scale);
+            marker.offsetMin=new Vector2(-extraX,-extraY);marker.offsetMax=new Vector2(extraX,extraY);
+            var image=marker.gameObject.AddComponent<Image>();CopyStyle(source,image);
+            image.color=new Color(source.color.r,source.color.g,source.color.b,1);
+            image.raycastTarget=false;
+            marker.gameObject.SetActive(selected());
+            refresh.Add(()=>marker.gameObject.SetActive(selected()));
+        }
+
         private void AddCompletedMarker(Button button,Func<bool> completed)
         {
             var marker=PostgameHud.NewRect("Completed upgrade frame",button.transform);

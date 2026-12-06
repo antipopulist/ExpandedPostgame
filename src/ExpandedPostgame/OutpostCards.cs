@@ -29,7 +29,13 @@ namespace Reman.ExpandedPostgame
         private Sprite UiIcon(string name,string fallback)
         {
             if(!uiIcons.TryGetValue(name,out var icon) || icon==null)
-                uiIcons[name]=icon=Resources.FindObjectsOfTypeAll<Sprite>().FirstOrDefault(s=>s.name==name) ?? GameIntegration.Good(fallback).icon;
+            {
+                // Index the loaded sprites together instead of scanning every asset per icon.
+                foreach(var sprite in Resources.FindObjectsOfTypeAll<Sprite>())
+                    if(!uiIcons.TryGetValue(sprite.name,out var cached) || cached==null)uiIcons[sprite.name]=sprite;
+                if(!uiIcons.TryGetValue(name,out icon) || icon==null)
+                    uiIcons[name]=icon=GameIntegration.Good(fallback).icon;
+            }
             return icon;
         }
         private Sprite HostilityTabIcon()
@@ -66,9 +72,11 @@ namespace Reman.ExpandedPostgame
                 prestige.interactable=PrestigeExpeditions.Level>=1;
                 prestige.transform.Find("Icon").GetComponent<Image>().color=PrestigeExpeditions.Available?Color.white:Color.gray;
                 forest.transform.Find("Icon").GetComponent<Image>().color=Progression.ExpeditionAvailable?Color.white:Color.gray;
-                forest.GetComponent<Image>().color=prestigeExpeditionSelected?Color.gray:Gold;
-                prestige.GetComponent<Image>().color=prestigeExpeditionSelected?Gold:Color.gray;
+                forest.GetComponent<Image>().color=Color.white;
+                prestige.GetComponent<Image>().color=Color.white;
             });
+            AddSelectionMarker(forest,()=>!prestigeExpeditionSelected);
+            AddSelectionMarker(prestige,()=>prestigeExpeditionSelected);
             SectionHeading(()=>prestigeExpeditionSelected?"Prestige expedition":"Forest expedition");
             Label(()=>prestigeExpeditionSelected?(PrestigeExpeditions.Available?"Next: "+PrestigeExpeditions.NextLabel:"No prestige modifiers remain")
                 :"Replace a negative forest mystery",18,null,26);

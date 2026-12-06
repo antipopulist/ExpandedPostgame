@@ -9,6 +9,7 @@ namespace Reman.ExpandedPostgame
 {
     internal sealed partial class OutpostWindow
     {
+        private BaseRecipeSlot repeatTemplate;
         private void AutoRepeatControl(bool prestige=false)
         {
             var row=PostgameHud.NewRect("Auto-repeat",body);PlaceRow(row,34);
@@ -18,7 +19,8 @@ namespace Reman.ExpandedPostgame
             var background=box.gameObject.AddComponent<Image>();background.color=new Color(.05f,.08f,.04f);background.raycastTarget=false;
             var border=box.gameObject.AddComponent<Outline>();border.effectColor=new Color(.5f,.4f,.2f);border.effectDistance=new Vector2(1,1);
             var mark=PostgameHud.NewRect("Check",box);mark.anchorMin=Vector2.zero;mark.anchorMax=Vector2.one;mark.offsetMin=mark.offsetMax=Vector2.zero;
-            var template=Resources.FindObjectsOfTypeAll<BaseRecipeSlot>().FirstOrDefault();
+            if(repeatTemplate==null)repeatTemplate=Resources.FindObjectsOfTypeAll<BaseRecipeSlot>().FirstOrDefault();
+            var template=repeatTemplate;
             var nativeMark=template==null?null:AccessTools.Field(typeof(BaseRecipeSlot),"toggleCheckmark").GetValue(template) as GameObject;
             var nativeImage=nativeMark==null?null:nativeMark.GetComponentInChildren<Image>(true);
             if(nativeImage!=null&&nativeImage.sprite!=null)

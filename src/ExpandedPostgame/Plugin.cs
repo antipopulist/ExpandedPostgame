@@ -36,7 +36,7 @@ namespace Reman.ExpandedPostgame
         }
         private void Awake()
         {
-            Config.Bind("Cycle", "Postgame time percentage", 25f,
+            Config.Bind("Cycle", "Postgame time percentage", 50f,
                 new ConfigDescription("Percentage of postgame years added to the cycle when moving on. Rounded down to whole years per settlement; less than one year adds 0. Fractions do not carry over.", new AcceptableValueRange<float>(0, 100)));
             Config.Bind("Cycle", "Maximum added years", 3f,
                 new ConfigDescription("Maximum additional cycle years per settlement. The final amount is rounded down to whole years.", new AcceptableValueRange<float>(0, 6)));

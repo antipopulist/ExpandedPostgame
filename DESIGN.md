@@ -12,7 +12,7 @@ Development foundation, not a playable release. Core calculations, milestone sca
 - Keep the completed blue reputation bar; overlay a gold postgame bar with the same capacity as the original victory target (18 on P20).
 - Allow moving on early with proportional extra rewards; full progress offers a completion screen and full capped rewards.
 - Additional rewards can be disabled in Options > Mods > Expanded Postgame.
-- Added cycle time is min(postgame years * configured percentage, configured cap). Defaults: 25%, 3 years. Percentage range: 0-100. Normal victory time is not reduced.
+- Added cycle time is min(postgame years * configured percentage, configured cap). Defaults: 50%, 3 years. Percentage range: 0-100. Normal victory time is not reduced.
 - Four permanent shield stages, completable in any order. Each supplies one quarter of the potential hostility reduction.
   1. Resolve all forbidden glades.
   2. Have three hearths at their maximum upgrade level.

@@ -6,7 +6,7 @@ Continue after a normal victory to launch postgame. Construct the Citadel Outpos
 
 Includes a gold reputation overlay filling right to left and native diamond reward markers (blueprints below, relics above; Stormforged red), four permanent forest-calming stages, deliveries, five-minute mystery-changing expeditions, blueprint/cornerstone purchases, trade upgrades, and scaled departure rewards. Progress is saved through ATS API.
 
-At full reputation the defaults grant five additional seal fragments, two reserve embarkation points, and 50% extra normal settlement XP/resources. Disable these in the mod settings. Additional cycle time defaults to 25% of postgame years, capped at three; only whole years are charged, rounding down. Early departure scales rewards down, rounding integer rewards down.
+At full reputation the defaults grant five additional seal fragments, two reserve embarkation points, and 50% extra normal settlement XP/resources. Disable these in the mod settings. Additional cycle time defaults to 50% of postgame years, capped at three; only whole years are charged, rounding down. Early departure scales rewards down, rounding integer rewards down.
 
 The shop has separate price counters per category. Outpost cornerstone choices use the native selection panel, but cannot be rerolled or extended. Trade upgrades and completed forest-calming rites persist for the settlement.
 
