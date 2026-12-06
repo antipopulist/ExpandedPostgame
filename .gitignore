@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+dist/
+backups/
+assets/textures/
+*.dll
+*.zip
+*.pdb
+__pycache__/
+.vs/
+.idea/
+.env
+.env.*
