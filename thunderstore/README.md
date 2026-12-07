@@ -15,6 +15,8 @@ Everything in the normal game is exactly the same, and you won't notice this mod
 </p>
 Your first objective is to build the Citadel Outpost, the building that most of the mod is structured around. It gets unlocked automatically when you transition into the postgame. It's rather expensive in terms of building materials, so it might take you a bit to get it set up. It has 5 tabs that go through the different mechanics of this mod. 
 
+Version 1.0.0 gives the Citadel Outpost its own original building model, painted teal roofs, a watchtower signal lantern, and an orange-and-green ceremonial brazier fire.
+
 ## Hostility and Expeditions
 
 The first and second tabs of the Citadel Outpost deal with Hostility and the overall environment of your settlement. 

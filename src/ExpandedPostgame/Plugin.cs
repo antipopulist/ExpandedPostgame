@@ -9,7 +9,7 @@ using BepInEx.Configuration;
 
 namespace Reman.ExpandedPostgame
 {
-    [BepInPlugin("reman.expandedpostgame", "Expanded Postgame", "0.1.0")]
+    [BepInPlugin("reman.expandedpostgame", "Expanded Postgame", "1.0.0")]
     [BepInDependency("API", "3.7.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -52,7 +52,7 @@ namespace Reman.ExpandedPostgame
             EventBus.OnInitReferences.AddListener(GameIntegration.RegisterOutpost);
             harmony = new Harmony(GameIntegration.Id);
             harmony.PatchAll(typeof(Plugin).Assembly);
-            Logger.LogInfo("Expanded Postgame development build loaded.");
+            Logger.LogInfo("Expanded Postgame 1.0.0 loaded.");
         }
         private void Update()
         {

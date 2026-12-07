@@ -1,0 +1,27 @@
+{
+  "format": "EPM1",
+  "triangles": 18120,
+  "vertices": 32006,
+  "removed_static_flame_triangles": 90,
+  "materials": 1,
+  "atlas_size": [
+    2048,
+    2048
+  ],
+  "bounds_min": [
+    -2.128200054168701,
+    0.0,
+    -2.1549999713897705
+  ],
+  "bounds_max": [
+    2.0888001918792725,
+    6.140000209212303,
+    1.8156217336654663
+  ],
+  "brazier_anchor": [
+    1.12,
+    0.7949999994039536,
+    -1.32
+  ],
+  "source": "Citadel_Outpost.blend"
+}

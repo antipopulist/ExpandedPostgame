@@ -11,10 +11,11 @@ $target = Join-Path $targetFolder 'Reman.ExpandedPostgame.dll'
 if (Test-Path -LiteralPath $target) {
     $backup = Join-Path (Split-Path -Parent $PSScriptRoot) ('backups/' + (Get-Date -Format yyyyMMdd-HHmmss))
     New-Item -ItemType Directory -Path $backup -Force | Out-Null
-    Copy-Item -LiteralPath $target -Destination $backup
+    Copy-Item -LiteralPath $targetFolder -Destination (Join-Path $backup 'Reman-ExpandedPostgame') -Recurse
 }
 $assets = Join-Path (Split-Path -Parent $source) 'assets'
 if (!(Test-Path -LiteralPath (Join-Path $assets 'textures/manifest.tsv'))) { throw 'Packaged textures missing. Build the mod with its assets before installing.' }
+if (!(Test-Path -LiteralPath (Join-Path $assets 'outpost/citadel.mesh.gz'))) { throw 'Original Outpost mesh missing. Rebuild with assets/outpost present.' }
 Copy-Item -LiteralPath $assets -Destination $targetFolder -Recurse -Force
 Copy-Item -LiteralPath $source -Destination $target -Force
-Write-Output "Installed Expanded Postgame development build to $target"
+Write-Output "Installed Expanded Postgame to $target"

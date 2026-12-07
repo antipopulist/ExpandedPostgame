@@ -58,12 +58,15 @@ namespace Reman.ExpandedPostgame
             holder.SetActive(false);
             Outpost.prefab = UnityEngine.Object.Instantiate(source.prefab, holder.transform);
             Outpost.prefab.model = Outpost;
-            OutpostArt.Recolor(Outpost.prefab.gameObject);
-            Outpost.icon=OutpostArt.CyanIcon(source.icon);
+            if (!OutpostModel.Install(Outpost))
+            {
+                OutpostArt.Recolor(Outpost.prefab.gameObject);
+                Outpost.icon=OutpostArt.CyanIcon(source.icon);
+            }
             BuildingManager.AddBuilding(Id, "CitadelOutpost", Outpost, BuildingBehaviourTypes.Institution);
             var builder = new InstitutionBuildingBuilder(Outpost);
             builder.SetDisplayName("Citadel Outpost");
-            builder.SetDescription("A foothold for a lasting city beyond the storm.");
+            builder.SetDescription("A permanent link to the Smoldering City, available after victory. Coordinate forest-calming rites and expeditions, improve trade, and spend amber on blueprints and cornerstones to build a lasting settlement.");
             Outpost.requiredGoods = new[] { Required("Planks", 60), Required("Bricks", 30), Required("Fabric", 30) };
             StartupTiming.Run("Lumberjack Hut",LumberjackHut.Register);
             StartupTiming.Run("Experimental blueprints",ExperimentalBlueprints.Register);
@@ -72,7 +75,7 @@ namespace Reman.ExpandedPostgame
             try{StartupTiming.Run("Deep Mine",DeepMine.Register);}catch(Exception ex){Plugin.Instance.Error(ex);}
             try{StartupTiming.Run("Renewable camps",SustainableCamps.Register);}catch(Exception ex){Plugin.Instance.Error(ex);}
             StartupTiming.Run("Postgame orders",PostgameOrdersModels.Register);
-            Plugin.Instance.Log("Registered Citadel Outpost using the Academy's visual model.");
+            Plugin.Instance.Log("Registered Citadel Outpost.");
         }
 
         private static GoodRef Required(string suffix, int amount) => new GoodRef { good = Good(suffix), amount = amount };

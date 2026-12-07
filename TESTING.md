@@ -1,8 +1,36 @@
+# Citadel Outpost Codex correction
+
+- The Outpost now uses a dedicated native simple preview with its descriptive blurb, icon and construction costs. Empty recipe/passive-effect panels and the irrelevant specialization line are absent.
+- Open Codex > Buildings > Citadel Outpost, then Academy, a normal simple building, and the Outpost again. Check that other buildings retain their recipe/effect/specialization information and repeated visits do not duplicate the Outpost preview.
+- Check from the main menu as well as a settlement. In-game UI verification remains with the user.
+
+# Visual correction pass
+
+- Separated the window mullion/transom surfaces by 14 mm and moved the facade rails clear of the stone cornices.
+- Replaced the Academy footprint mask with all 16 occupied cells of a 4x4 square. Existing saves should be checked for nearby objects occupying previously empty corners; use a newly placed Outpost to check the new footprint.
+- Fire now clones the native hearth VFX GameObject, preserving its renderer/material/layer/event setup, and explicitly reinitializes and plays on activation.
+- Build icon now faces the same direction as the Academy icon and has an opaque mossy ground background.
+- In-game verification remains with the user. Confirm flame visibility, placement mask, icon orientation and flicker in this corrected build.
+
+# 1.0.0 Citadel Outpost visual checks
+
+Build status: Release compilation passes with zero warnings/errors. All 7,024 existing core checks pass. The exported mesh, normals, winding, UVs, bounds, 2048 atlas and 512 grounded icon pass the asset audit. In-game validation is pending user testing; no settlement was loaded or changed during this update.
+
+1. Launch modded through the Default r2modman profile. Check the BepInEx log for `Expanded Postgame 1.0.0 loaded`, `Citadel Outpost original mesh: 18120 triangles`, and `Registered Citadel Outpost`. Any Academy fallback message indicates a missing asset or prefab mismatch.
+2. Load a disposable postgame save with an existing Outpost. Confirm the new model, icon, preserved costs/progression, selection highlight and five tabs. Check its front, back and both sides, including the corrected windows, tower masonry and centered signal lantern.
+3. Place a new Outpost, rotate it four ways, and check placement tint, footprint, entrance and scaffolding. Fire should stay off until construction finishes.
+4. On completion, check that the brazier flame originates in the bowl with orange at its base and green toward its tips. It must stay attached during rotation and be appropriately scaled. The log should report `orange/green gradient supported=True`.
+5. Sleep and wake the building. Fire should switch off/on within half a second. Save/reload an awake completed Outpost and an unfinished one. Check for missing or duplicated fire, flicker, incorrect shadows, and errors in `BepInEx/LogOutput.log`.
+
+The temporary visual-test helper was removed before handoff. The exported art is original; the fire effect and building shader are referenced from the installed game.
+
+---
+
 # Development test checklist
 
 ## Install and first test
 
-Use a separate **in-game profile** for testing; an r2modman profile alone does not isolate the game's saves. Keep BepInEx and ATS API 3.7.0 enabled. Close the game before installing. Run scripts/install-test.ps1 with the target r2modman profile folder. This installs only this mod's DLL and backs up an existing copy.
+Use a separate **in-game profile** for testing; an r2modman profile alone does not isolate the game's saves. Keep BepInEx and ATS API 3.7.0 enabled. Close the game before installing. Run scripts/install-test.ps1 with the target r2modman profile folder. This installs the DLL and its assets, and backs up the existing mod folder.
 
 1. Start modded. Check BepInEx/LogOutput.log for “Registered Citadel Outpost” and Harmony/load errors.
 2. Before victory, confirm there are no gold overlay or milestone markers.
@@ -25,7 +53,7 @@ Use a separate **in-game profile** for testing; an r2modman profile alone does n
 
 Compilation and core rule tests do not validate Unity UI, Harmony startup, prefab cloning, native save loading or metagame transactions. None have yet been exercised in a running game for this build. Save files span native game data and API sidecars; departure is not a crash-atomic transaction across those files. Test on disposable saves. If an action fails, preserve LogOutput.log before restarting.
 
-Custom settlements have no metagame payout. Tutorials, sealed biomes and Queen's Hand do not launch postgame. No new standalone art is included.
+Custom settlements have no metagame payout. Tutorials, sealed biomes and Queen's Hand do not launch postgame. Version 1.0.0 includes original Citadel Outpost art.
 
 UI regression checks: start a fresh settlement and verify the Outpost stays unavailable even after an unlock-all command. At victory verify POSTGAME SETTLEMENT and the short ENTERING POSTGAME notice. Hover the reputation bar after gaining gold reputation. Check all five icon tabs, and select an ordinary institution afterward. Older development saves lack selection ledgers for previously awarded milestones; test diamond removal on newly awarded rewards.
 

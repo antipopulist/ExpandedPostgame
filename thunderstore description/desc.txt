@@ -20,6 +20,8 @@ The first and second tabs of the Citadel Outpost deal with Hostility and the ove
 
 First and foremost, hostility is likely quite high for your town after your achieve victory. Some settlements will get lucky and roll cornerstones like Baptism of Fire or blueprints like the Temple that offer scalable and sustainable methods of reducing hostility, but for most settlements hostility is a looming disaster that will overtake you eventually no matter what. This mod offers a solution through a mechanic called Calming the Forest. 
 
+calmingForest.png
+
 The Calming the Forest modifier is a hostility reduction bonus that has two prerequisites. 
 
 * To unlock the bonus, you first must complete four stages that demonstrate your settlement's long-term viability. Doing any single stage will unlock 25% of the effect of the modifier, so you don't have to do them all to start getting the effect. The stages include: 
